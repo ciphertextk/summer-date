@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ffd5e0">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💗%3C/text%3E%3C/svg%3E">
+    <title>for summer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Great+Vibes&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #fff6f1;
+      --blush: #ffd6e2;
+      --pink: #ffb3c8;
+      --rose: #f27a9b;
+      --hot: #e74672;
+      --wine: #6d243c;
+      --ink: #4a2030;
+      --soft: #8a4b60;
+      --card: #fffdfb;
+      --line: rgba(231, 70, 114, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #ffd0dc;
+    }
+
+    body {
+      font-family: Nunito, ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+      color: var(--ink);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    img { display: block; max-width: 100%; }
+
+    .stage {
+      width: min(100%, 430px);
+      height: 100dvh;
+      height: 100svh;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(120% 55% at 50% -10%, #ffe1ea 0%, transparent 58%),
+        radial-gradient(80% 45% at 100% 100%, #ffd0c6 0%, transparent 52%),
+        radial-gradient(70% 40% at 0% 80%, #ffe8c9 0%, transparent 46%),
+        var(--cream);
+    }
+
+    .atmosphere {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .floater {
+      position: absolute;
+      top: -12%;
+      display: block;
+      font-style: normal;
+      animation-name: fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    .floater.petal {
+      width: 12px;
+      height: 16px;
+      background: radial-gradient(circle at 50% 35%, #fff, #ff9bb6 46%, #e85a7c);
+      border-radius: 70% 70% 70% 12%;
+    }
+
+    .floater.heart {
+      color: #e85a78;
+      line-height: 1;
+    }
+
+    @keyframes fall {
+      0% { transform: translate3d(0, -10vh, 0) rotate(0deg); }
+      100% { transform: translate3d(var(--drift), 115vh, 0) rotate(var(--spin)); }
+    }
+
+    main {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      padding:
+        max(22px, env(safe-area-inset-top))
+        18px
+        max(22px, env(safe-area-inset-bottom));
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .screen.is-on {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      animation: rise .42s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .center {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 32px;
+      padding: 26px 20px 22px;
+      box-shadow: 0 18px 44px rgba(176, 58, 90, 0.12);
+    }
+
+    .bloom {
+      width: 74px;
+      height: 74px;
+      display: block;
+      margin: 0 auto 6px;
+      animation: sway 3.6s ease-in-out infinite;
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    .kicker {
+      margin: 0;
+      text-align: center;
+      font-family: Fredoka, Nunito, sans-serif;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: lowercase;
+      color: var(--hot);
+      font-size: .92rem;
+    }
+
+    h1 {
+      margin: 8px 0 16px;
+      text-align: center;
+      font-family: Fredoka, Nunito, sans-serif;
+      font-weight: 650;
+      font-size: 2rem;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    label.h1 {
+      display: block;
+    }
+
+    .field {
+      width: 100%;
+      min-height: 56px;
+      border-radius: 18px;
+      border: 2px solid #ffd0dc;
+      background: #fff;
+      padding: 0 16px;
+      font-size: 16px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .field:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 4px rgba(242, 122, 155, 0.2);
+    }
+
+    #password {
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .hint {
+      margin: 10px 4px 0;
+      text-align: center;
+      color: var(--soft);
+      font-family: "Great Vibes", cursive;
+      font-size: 1.45rem;
+      line-height: 1.2;
+    }
+
+    .msg {
+      min-height: 1.4em;
+      margin: 12px 4px 0;
+      text-align: center;
+      color: var(--hot);
+      font-weight: 800;
+    }
+
+    .primary, .yes-btn {
+      appearance: none;
+      border: 0;
+      width: 100%;
+      min-height: 56px;
+      margin-top: 16px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ff86a6, #e74672);
+      color: white;
+      font-family: Fredoka, Nunito, sans-serif;
+      font-weight: 650;
+      font-size: 1.2rem;
+      box-shadow: 0 12px 22px rgba(231, 70, 114, 0.28);
+    }
+
+    .primary:active, .yes-btn:active { transform: scale(0.98); }
+
+    .is-shaking { animation: nuhuh .48s cubic-bezier(.36, .07, .19, .97); }
+
+    @keyframes nuhuh {
+      10%, 90% { transform: translateX(-2px) rotate(-.4deg); }
+      20%, 80% { transform: translateX(7px) rotate(.5deg); }
+      30%, 50%, 70% { transform: translateX(-9px) rotate(-.7deg); }
+      40%, 60% { transform: translateX(9px) rotate(.7deg); }
+    }
+
+    #screen-spots {
+      padding: 0 0 max(18px, env(safe-area-inset-bottom));
+    }
+
+    .marquee {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      margin-top: max(8px, env(safe-area-inset-top));
+      overflow: hidden;
+      background: linear-gradient(90deg, #ff8eab, #e74672 45%, #ff9eb6);
+      color: white;
+      box-shadow: 0 8px 18px rgba(231, 70, 114, 0.28);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: ticker 3.4s linear infinite;
+    }
+
+    .marquee-group {
+      display: flex;
+      margin: 0;
+    }
+
+    .marquee-group span {
+      display: block;
+      padding: 10px 28px;
+      white-space: nowrap;
+      font-family: Fredoka, Nunito, sans-serif;
+      font-weight: 650;
+      font-size: .98rem;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .spots-body { padding: 16px 16px 8px; }
+
+    .spots-body h1 { margin-bottom: 4px; font-size: 1.85rem; }
+
+    .sub {
+      margin: 0 0 14px;
+      text-align: center;
+      color: var(--soft);
+      font-weight: 800;
+    }
+
+    .spot { margin: 0 0 14px; }
+
+    .flip { perspective: 1200px; }
+
+    .flip-inner {
+      position: relative;
+      height: 430px;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform .7s cubic-bezier(.2, .75, .2, 1);
+    }
+
+    .spot.is-flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      background: transparent;
+      text-align: left;
+      border-radius: 26px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .front { transform: rotateY(0deg) translateZ(1px); }
+    .back { transform: rotateY(180deg) translateZ(1px); }
+
+    .spot.is-flipped .front { pointer-events: none; }
+    .spot:not(.is-flipped) .back { pointer-events: none; }
+
+    .face-fill {
+      height: 100%;
+      border-radius: 26px;
+      overflow: hidden;
+      background: white;
+      box-shadow: 0 14px 30px rgba(176, 58, 90, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .front .face-fill { display: flex; flex-direction: column; }
+
+    .spot img, .fallback {
+      width: 100%;
+      height: 168px;
+      flex: 1 1 auto;
+      min-height: 148px;
+      object-fit: cover;
+      background: #ffd6e2;
+    }
+
+    .spot-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 14px 14px;
+    }
+
+    .spot-area {
+      color: var(--hot);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .spot-name {
+      font-family: Fredoka, Nunito, sans-serif;
+      font-size: 1.45rem;
+      font-weight: 650;
+      line-height: 1.1;
+    }
+
+    .spot-vibe {
+      color: var(--soft);
+      font-weight: 700;
+      font-size: .92rem;
+      line-height: 1.3;
+    }
+
+    .spot-tap {
+      margin-top: 6px;
+      color: var(--hot);
+      font-weight: 800;
+      font-size: .86rem;
+    }
+
+    .back-fill {
+      display: flex;
+      flex-direction: column;
+      padding: 14px 12px 12px;
+      background:
+        radial-gradient(80% 50% at 100% 0%, #ffe4ec, transparent 60%),
+        white;
+    }
+
+    .back-kicker {
+      margin: 0;
+      text-align: center;
+      color: var(--hot);
+      font-weight: 800;
+      font-size: .82rem;
+      letter-spacing: .04em;
+    }
+
+    .back-fill h2 {
+      margin: 2px 0 0;
+      text-align: center;
+      font-family: Fredoka, Nunito, sans-serif;
+      font-size: 1.35rem;
+      font-weight: 650;
+    }
+
+    .hours {
+      margin: 0 0 8px;
+      text-align: center;
+      color: var(--soft);
+      font-size: .8rem;
+      font-weight: 800;
+    }
+
+    .times {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      align-content: start;
+    }
+
+    .slot {
+      appearance: none;
+      border: 1.5px solid #ffd0dc;
+      background: #fff;
+      border-radius: 14px;
+      min-height: 48px;
+      padding: 6px 4px;
+      font-family: Fredoka, Nunito, sans-serif;
+      font-weight: 650;
+      font-size: .92rem;
+      color: var(--wine);
+    }
+
+    .slot:active { transform: scale(0.97); }
+
+    .slot.is-best {
+      border-color: var(--hot);
+      background: #fff1f5;
+      box-shadow: 0 6px 14px rgba(231, 70, 114, 0.16);
+    }
+
+    .slot i {
+      display: block;
+      font-style: normal;
+      font-family: Nunito, sans-serif;
+      font-size: .68rem;
+      font-weight: 800;
+      color: var(--hot);
+      line-height: 1.15;
+    }
+
+    .texty {
+      appearance: none;
+      margin-top: auto;
+      border: 0;
+      background: transparent;
+      color: var(--soft);
+      font-weight: 800;
+      min-height: 44px;
+      padding: 8px;
+    }
+
+    .pickline {
+      margin: 0;
+      text-align: center;
+      font-weight: 800;
+      color: var(--hot);
+    }
+
+    .taunt {
+      min-height: 1.4em;
+      margin: 8px 0 0;
+      text-align: center;
+      font-weight: 800;
+      color: var(--wine);
+    }
+
+    .choice-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .yes-btn {
+      flex: 1;
+      margin-top: 0;
+      transition: width .25s ease, font-size .25s ease, min-height .25s ease, transform .25s ease;
+    }
+
+    .no-btn {
+      appearance: none;
+      flex: 0 0 auto;
+      min-height: 56px;
+      min-width: 92px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 2px solid #f3b7c8;
+      background: white;
+      color: var(--soft);
+      font-family: Fredoka, Nunito, sans-serif;
+      font-weight: 650;
+      font-size: 1.05rem;
+      touch-action: none;
+    }
+
+    .no-btn.is-loose {
+      position: absolute;
+      z-index: 36;
+      margin: 0;
+      width: auto;
+      transition: left .28s cubic-bezier(.2, .85, .2, 1), top .28s cubic-bezier(.2, .85, .2, 1);
+    }
+
+    #final-line {
+      margin: 0;
+      text-align: center;
+      font-family: Fredoka, Nunito, sans-serif;
+      font-weight: 650;
+      font-size: 1.65rem;
+      line-height: 1.25;
+    }
+
+    .ps {
+      margin: 14px 0 0;
+      text-align: center;
+      color: var(--soft);
+      font-weight: 800;
+    }
+
+    .welcome {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 22px;
+      text-align: center;
+      background:
+        radial-gradient(80% 50% at 50% 18%, #ffe3ec, transparent 62%),
+        radial-gradient(70% 45% at 90% 100%, #ffd3c8, transparent 55%),
+        var(--cream);
+    }
+
+    #welcome-text {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      max-width: 100%;
+      font-family: "Great Vibes", cursive;
+      color: var(--hot);
+      line-height: 1.15;
+      text-wrap: balance;
+      text-shadow: 0 10px 24px rgba(231, 70, 114, 0.16);
+    }
+
+    #welcome-text.is-playing {
+      animation-name: lineLife;
+      animation-timing-function: ease;
+      animation-fill-mode: both;
+    }
+
+    @keyframes lineLife {
+      0% { opacity: 0; transform: scale(0.86); }
+      16% { opacity: 1; transform: scale(1); }
+      74% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.05); }
+    }
+
+    .welcome-bits {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .welcome-bits span {
+      position: absolute;
+      color: #f27a9b;
+      font-size: 1.35rem;
+      animation: bob 1.8s ease-in-out infinite;
+    }
+
+    .welcome-bits span:nth-child(1) { left: 12%; top: 18%; }
+    .welcome-bits span:nth-child(2) { right: 14%; top: 22%; animation-delay: .2s; font-size: 1.7rem; }
+    .welcome-bits span:nth-child(3) { left: 20%; bottom: 22%; animation-delay: .4s; }
+    .welcome-bits span:nth-child(4) { right: 18%; bottom: 18%; font-size: 1.9rem; }
+    .welcome-bits span:nth-child(5) { left: 46%; top: 12%; animation-delay: .3s; }
+    .welcome-bits span:nth-child(6) { right: 40%; bottom: 12%; animation-delay: .5s; }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .mute {
+      position: absolute;
+      z-index: 40;
+      right: 14px;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      width: 52px;
+      height: 52px;
+      border: 0;
+      border-radius: 50%;
+      background: white;
+      color: var(--hot);
+      font-size: 1.45rem;
+      box-shadow: 0 10px 20px rgba(176, 58, 90, 0.2);
+    }
+
+    .mute.is-muted { color: #c9a0ae; }
+    .mute.is-muted { background:
+      linear-gradient(135deg, transparent 46%, var(--wine) 46%, var(--wine) 54%, transparent 54%),
+      white;
+    }
+
+    #confetti {
+      position: absolute;
+      inset: 0;
+      z-index: 28;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bit {
+      position: absolute;
+      animation: pop 1.15s ease-out forwards;
+    }
+
+    .bit.petal {
+      width: 10px;
+      height: 14px;
+      border-radius: 70% 70% 70% 10%;
+    }
+
+    .bit.heart {
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    @keyframes pop {
+      0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(.7); }
+    }
+
+    #yt-host {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      left: 0;
+      bottom: 0;
+      overflow: hidden;
+      opacity: 0.01;
+      pointer-events: none;
+    }
+
+    #yt-host iframe {
+      width: 200px;
+      height: 200px;
+      border: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .floater, .bloom, .welcome-bits span { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="atmosphere" id="atmosphere" aria-hidden="true"></div>
+
+    <main>
+      <section class="screen center is-on" id="screen-name" aria-label="Your name">
+        <form class="card" id="name-form">
+          <svg class="bloom" viewBox="0 0 80 80" aria-hidden="true">
+            <g fill="#f27a9b">
+              <ellipse cx="40" cy="18" rx="10" ry="16"/>
+              <ellipse cx="40" cy="62" rx="10" ry="16"/>
+              <ellipse cx="18" cy="40" rx="16" ry="10"/>
+              <ellipse cx="62" cy="40" rx="16" ry="10"/>
+              <ellipse cx="22" cy="22" rx="11" ry="14" transform="rotate(-40 22 22)"/>
+              <ellipse cx="58" cy="22" rx="11" ry="14" transform="rotate(40 58 22)"/>
+              <ellipse cx="22" cy="58" rx="11" ry="14" transform="rotate(40 22 58)"/>
+              <ellipse cx="58" cy="58" rx="11" ry="14" transform="rotate(-40 58 58)"/>
+            </g>
+            <circle cx="40" cy="40" r="8" fill="#ffd36b"/>
+          </svg>
+          <p class="kicker">a little note</p>
+          <label class="h1" for="name"><h1>what's your name?</h1></label>
+          <input class="field" id="name" name="name" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" placeholder="your name">
+          <p class="msg" id="name-msg" role="alert"></p>
+          <button class="primary" type="submit">this is me</button>
+        </form>
+      </section>
+
+      <section class="screen center" id="screen-password" aria-label="Password">
+        <form class="card" id="password-form">
+          <p class="kicker">psst</p>
+          <label class="h1" for="password"><h1>what's the password?</h1></label>
+          <input class="field" id="password" name="password" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="the password">
+          <p class="hint">hint: summer &amp; kofi sitting in a tree 🌳</p>
+          <p class="msg" id="password-msg" role="alert"></p>
+          <button class="primary" type="submit">let me in</button>
+        </form>
+      </section>
+
+      <section class="screen" id="screen-spots" aria-label="Saturday plans">
+        <div class="marquee" role="note" aria-label="Kofi thinks 1111 is cool">
+          <div class="marquee-track">
+            <p class="marquee-group">
+              <span>Kofi thinks 1111 is cool</span>
+              <span>Kofi thinks 1111 is cool</span>
+              <span>Kofi thinks 1111 is cool</span>
+              <span>Kofi thinks 1111 is cool</span>
+              <span>Kofi thinks 1111 is cool</span>
+              <span>Kofi thinks 1111 is cool</span>
+            </p>
+            <p class="marquee-group" aria-hidden="true">
+              <span>Kofi thinks 1111 is cool</span>
+              <span>Kofi thinks 1111 is cool</span>
+              <span>Kofi thinks 1111 is cool</span>
+              <span>Kofi thinks 1111 is cool</span>
+              <span>Kofi thinks 1111 is cool</span>
+              <span>Kofi thinks 1111 is cool</span>
+            </p>
+          </div>
+        </div>
+        <div class="spots-body">
+          <h1>pick our Saturday plans 💕</h1>
+          <p class="sub">houston · saturday, dec 19</p>
+          <div id="spot-list"></div>
+        </div>
+      </section>
+
+      <section class="screen center" id="screen-yesno" aria-label="Saturday plans">
+        <div class="card" id="yesno-card">
+          <p class="pickline" id="pickline"></p>
+          <h1>so… Saturday plans? 🥺</h1>
+          <p class="taunt" id="taunt"></p>
+          <div class="choice-row">
+            <button class="yes-btn" id="yes-btn" type="button">Yes</button>
+            <button class="no-btn" id="no-btn" type="button">No</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen center" id="screen-final" aria-label="Saturday plans">
+        <div class="card">
+          <svg class="bloom" viewBox="0 0 80 80" aria-hidden="true">
+            <g fill="#e74672">
+              <ellipse cx="40" cy="18" rx="10" ry="16"/>
+              <ellipse cx="40" cy="62" rx="10" ry="16"/>
+              <ellipse cx="18" cy="40" rx="16" ry="10"/>
+              <ellipse cx="62" cy="40" rx="16" ry="10"/>
+            </g>
+            <circle cx="40" cy="40" r="9" fill="#ffd36b"/>
+          </svg>
+          <p id="final-line"></p>
+          <p class="ps">dress cute. he'll find you. 😌</p>
+        </div>
+      </section>
+    </main>
+
+    <div class="welcome" id="welcome" hidden>
+      <div class="welcome-bits" aria-hidden="true">
+        <span>♥</span><span>✿</span><span>♥</span><span>✿</span><span>♥</span><span>♥</span>
+      </div>
+      <p id="welcome-text"></p>
+    </div>
+
+    <button class="mute" id="mute" type="button" hidden aria-pressed="false" aria-label="Mute music"><span aria-hidden="true">♥</span></button>
+    <div id="confetti" aria-hidden="true"></div>
+    <div id="yt-host"></div>
+  </div>
+
+  <script>
+    // Edit these.
+    const GATE = {
+      name: "summer",
+      password: "SAKSIAT",
+    };
+
+    const WELCOME_HABIBTI = "welcome habibti 💖";
+    const WELCOME_DATES = "pick our saturday plans, azizam 💕";
+    const WELCOME_MS = 2000;
+
+    // Official audio: "Fortworth" · Drake · PARTYNEXTDOOR
+    // Channel: Drake - Topic, provided to YouTube by Universal Music Group
+    // Album: HABIBTI (same album as Cold Shoulder)
+    // https://www.youtube.com/watch?v=Fg1yLqL8clo
+    const YOUTUBE_VIDEO_ID = "Fg1yLqL8clo";
+
+    // Saturday slots start at 7:00 PM (when Kofi is free) and stop at 11:00 PM,
+    // a last arrival that still leaves a real evening before a 2:00 AM close.
+    const DATE_SPOTS = [
+      {
+        id: "1111",
+        name: "1111",
+        area: "Montrose",
+        vibe: "chic lounge, smart-chic dress code",
+        photo: "assets/1111.jpg",
+        alt: "The round bar inside 1111, with hanging plants and warm light",
+        hours: "Saturday 4pm–2am",
+        best: "8:00 PM",
+        slots: ["7:00 PM", "7:30 PM", "8:00 PM", "8:30 PM", "9:00 PM", "9:30 PM", "10:00 PM", "10:30 PM", "11:00 PM"],
+      },
+      {
+        id: "melrose",
+        name: "Melrose",
+        area: "Montrose",
+        vibe: "same team as 1111, same chic look",
+        photo: "assets/melrose.jpg",
+        alt: "Melrose's bar, with brass lamps and a backlit bottle wall",
+        hours: "Saturday 4pm–2am",
+        best: "8:00 PM",
+        slots: ["7:00 PM", "7:30 PM", "8:00 PM", "8:30 PM", "9:00 PM", "9:30 PM", "10:00 PM", "10:30 PM", "11:00 PM"],
+      },
+      {
+        id: "atlas",
+        name: "Atlas Cocktail Bar",
+        area: "the Heights",
+        vibe: "velvet banquettes, moody two-story room, hidden library bar behind a bookshelf",
+        photo: "assets/atlas.jpg",
+        alt: "Atlas Cocktail Bar's velvet banquettes and chandeliers",
+        hours: "Saturday 4pm–2am · kitchen until 1am",
+        best: "8:00 PM",
+        slots: ["7:00 PM", "7:30 PM", "8:00 PM", "8:30 PM", "9:00 PM", "9:30 PM", "10:00 PM", "10:30 PM", "11:00 PM"],
+      },
+      {
+        id: "daphne",
+        name: "Bar Daphne",
+        area: "Hotel Daphne",
+        vibe: "artsy, green walls, Murano chandelier",
+        photo: "assets/daphne.jpg",
+        alt: "Bar Daphne's banquettes, paintings, and warm lamps",
+        hours: "Saturday 5pm–2am",
+        best: "7:30 PM",
+        slots: ["7:00 PM", "7:30 PM", "8:00 PM", "8:30 PM", "9:00 PM", "9:30 PM", "10:00 PM", "10:30 PM", "11:00 PM"],
+      },
+    ];
+
+    const TAUNTS = [
+      "are you sure?",
+      "try again 😤",
+      "nice try 💕",
+      "the no button is shy",
+      "kofi says please",
+    ];
+
+    const nameForm = document.getElementById("name-form");
+    const nameInput = document.getElementById("name");
+    const nameMsg = document.getElementById("name-msg");
+    const passwordForm = document.getElementById("password-form");
+    const passwordInput = document.getElementById("password");
+    const passwordMsg = document.getElementById("password-msg");
+    const welcome = document.getElementById("welcome");
+    const welcomeText = document.getElementById("welcome-text");
+    const muteBtn = document.getElementById("mute");
+    const yesBtn = document.getElementById("yes-btn");
+    const noBtn = document.getElementById("no-btn");
+    const taunt = document.getElementById("taunt");
+    const stage = document.getElementById("stage");
+
+    let chosen = null;
+    let nopes = 0;
+    let lastFlee = 0;
+    let ytPlayer = null;
+    let wantsMusic = false;
+    let muted = false;
+    let opened = false;
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach((screen) => {
+        screen.classList.toggle("is-on", screen.id === id);
+      });
+    }
+
+    function shake(node) {
+      node.classList.remove("is-shaking");
+      void node.offsetWidth;
+      node.classList.add("is-shaking");
+    }
+
+    nameForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const value = nameInput.value.trim().toLowerCase();
+      if (value !== GATE.name) {
+        nameMsg.textContent = "sorry, only Summer can open this 💌";
+        return;
+      }
+      nameMsg.textContent = "";
+      showScreen("screen-password");
+    });
+
+    passwordInput.addEventListener("input", () => {
+      const start = passwordInput.selectionStart;
+      const end = passwordInput.selectionEnd;
+      const next = passwordInput.value.toUpperCase();
+      if (passwordInput.value !== next) {
+        passwordInput.value = next;
+        if (start != null && end != null) passwordInput.setSelectionRange(start, end);
+      }
+    });
+
+    passwordForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const value = passwordInput.value.trim().toUpperCase();
+      if (value !== GATE.password) {
+        passwordMsg.textContent = "nope, try again";
+        shake(passwordForm);
+        return;
+      }
+      if (opened) return;
+      opened = true;
+      passwordMsg.textContent = "";
+      // This submit is the user gesture. playVideo runs in this turn,
+      // before any timer, as welcome habibti appears.
+      playFortworth();
+      runWelcome();
+    });
+
+    function playLine(key, line) {
+      welcome.hidden = false;
+      welcome.dataset.line = key;
+      welcomeText.textContent = line;
+      welcomeText.style.fontSize = line.length > 30 ? "2.2rem" : "3.55rem";
+      welcomeText.style.animationDuration = WELCOME_MS + "ms";
+      welcomeText.classList.remove("is-playing");
+      void welcomeText.offsetWidth;
+      welcomeText.classList.add("is-playing");
+    }
+
+    function runWelcome() {
+      playLine("habibti", WELCOME_HABIBTI);
+      window.setTimeout(() => {
+        playLine("dates", WELCOME_DATES);
+        window.setTimeout(() => {
+          showScreen("screen-spots");
+          welcome.hidden = true;
+          welcome.dataset.line = "done";
+          welcomeText.classList.remove("is-playing");
+        }, WELCOME_MS);
+      }, WELCOME_MS);
+    }
+
+    function embedSrc() {
+      const params = new URLSearchParams({
+        autoplay: "0",
+        playsinline: "1",
+        start: "0",
+        controls: "0",
+        rel: "0",
+        modestbranding: "1",
+        enablejsapi: "1",
+        fs: "0",
+        disablekb: "1",
+        iv_load_policy: "3",
+        loop: "1",
+        // YouTube loops one video only when playlist is that same id.
+        playlist: YOUTUBE_VIDEO_ID,
+      });
+      if (location.protocol === "http:" || location.protocol === "https:") {
+        params.set("origin", location.origin);
+      }
+      return "https://www.youtube.com/embed/" + YOUTUBE_VIDEO_ID + "?" + params.toString();
+    }
+
+    function sendPlayerCommand(func, args) {
+      const iframe = document.getElementById("yt-iframe");
+      if (!iframe || !iframe.contentWindow) return;
+      iframe.contentWindow.postMessage(JSON.stringify({
+        event: "command",
+        func: func,
+        args: args || [],
+      }), "*");
+    }
+
+    function preloadPlayer() {
+      const iframe = document.createElement("iframe");
+      iframe.id = "yt-iframe";
+      iframe.title = "Fortworth by Drake";
+      iframe.allow = "autoplay; encrypted-media; picture-in-picture";
+      iframe.setAttribute("playsinline", "");
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.src = embedSrc();
+      document.getElementById("yt-host").appendChild(iframe);
+      iframe.addEventListener("load", () => {
+        try {
+          iframe.contentWindow.postMessage(JSON.stringify({
+            event: "listening",
+            id: "yt-iframe",
+            channel: "widget",
+          }), "*");
+        } catch (err) {
+          /* commands can still be sent once the player is ready */
+        }
+      });
+
+      window.onYouTubeIframeAPIReady = function () {
+        ytPlayer = new YT.Player("yt-iframe", {
+          events: {
+            onReady: () => {
+              document.body.dataset.ytReady = "1";
+              if (!wantsMusic) return;
+              ytPlayer.unMute();
+              ytPlayer.playVideo();
+            },
+            onStateChange: (event) => {
+              const playing = event.data === 1;
+              const ended = event.data === 0;
+              if (playing) {
+                document.body.dataset.music = "playing";
+                if (muted) ytPlayer.mute();
+              }
+              if (ended) {
+                ytPlayer.seekTo(0, true);
+                ytPlayer.playVideo();
+              }
+            },
+            onError: (event) => {
+              document.body.dataset.ytError = String(event.data);
+            },
+          },
+        });
+      };
+
+      const api = document.createElement("script");
+      api.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(api);
+    }
+
+    function playFortworth() {
+      wantsMusic = true;
+      muted = false;
+      paintMute();
+      muteBtn.hidden = false;
+      document.body.dataset.music = "starting";
+      if (ytPlayer && typeof ytPlayer.unMute === "function") ytPlayer.unMute();
+      if (ytPlayer && typeof ytPlayer.playVideo === "function") {
+        ytPlayer.playVideo();
+        return;
+      }
+      sendPlayerCommand("unMute");
+      sendPlayerCommand("playVideo");
+    }
+
+    function paintMute() {
+      muteBtn.classList.toggle("is-muted", muted);
+      muteBtn.setAttribute("aria-pressed", String(muted));
+      muteBtn.setAttribute("aria-label", muted ? "Unmute music" : "Mute music");
+    }
+
+    muteBtn.addEventListener("click", () => {
+      muted = !muted;
+      paintMute();
+      if (muted) {
+        if (ytPlayer && typeof ytPlayer.mute === "function") ytPlayer.mute();
+        else sendPlayerCommand("mute");
+        return;
+      }
+      if (ytPlayer && typeof ytPlayer.unMute === "function") {
+        ytPlayer.unMute();
+        ytPlayer.playVideo();
+        return;
+      }
+      sendPlayerCommand("unMute");
+      sendPlayerCommand("playVideo");
+    });
+
+    function illustration(spot) {
+      const wrap = document.createElement("div");
+      wrap.className = "fallback";
+      wrap.setAttribute("role", "img");
+      wrap.setAttribute("aria-label", spot.alt);
+      wrap.style.display = "grid";
+      wrap.style.placeItems = "center";
+      wrap.style.background = "linear-gradient(160deg, #ffd6e2, #fff6f1 55%, #ffc1b5)";
+      wrap.innerHTML = '<svg viewBox="0 0 80 80" width="72" height="72" aria-hidden="true"><g fill="#e74672"><ellipse cx="40" cy="16" rx="9" ry="14"/><ellipse cx="40" cy="64" rx="9" ry="14"/><ellipse cx="16" cy="40" rx="14" ry="9"/><ellipse cx="64" cy="40" rx="14" ry="9"/></g><circle cx="40" cy="40" r="8" fill="#ffd36b"/></svg>';
+      return wrap;
+    }
+
+    function renderSpots() {
+      const list = document.getElementById("spot-list");
+      DATE_SPOTS.forEach((spot) => {
+        const article = document.createElement("article");
+        article.className = "spot";
+        article.dataset.id = spot.id;
+
+        const flip = document.createElement("div");
+        flip.className = "flip";
+        const inner = document.createElement("div");
+        inner.className = "flip-inner";
+
+        const front = document.createElement("button");
+        front.type = "button";
+        front.className = "face front";
+        front.setAttribute("aria-label", spot.name + ", " + spot.vibe + ". Tap for Saturday times.");
+        const frontFill = document.createElement("span");
+        frontFill.className = "face-fill";
+        const img = document.createElement("img");
+        img.src = spot.photo;
+        img.alt = spot.alt;
+        img.addEventListener("error", () => img.replaceWith(illustration(spot)));
+        const copy = document.createElement("span");
+        copy.className = "spot-copy";
+        const area = document.createElement("span");
+        area.className = "spot-area";
+        area.textContent = spot.area;
+        const name = document.createElement("span");
+        name.className = "spot-name";
+        name.textContent = spot.name;
+        const vibe = document.createElement("span");
+        vibe.className = "spot-vibe";
+        vibe.textContent = spot.vibe;
+        const tap = document.createElement("span");
+        tap.className = "spot-tap";
+        tap.textContent = "tap for saturday times";
+        copy.append(area, name, vibe, tap);
+        frontFill.append(img, copy);
+        front.append(frontFill);
+
+        const back = document.createElement("div");
+        back.className = "face back";
+        const backFill = document.createElement("div");
+        backFill.className = "face-fill back-fill";
+        const kicker = document.createElement("p");
+        kicker.className = "back-kicker";
+        kicker.textContent = "Saturday, Dec 19";
+        const title = document.createElement("h2");
+        title.textContent = spot.name;
+        const hours = document.createElement("p");
+        hours.className = "hours";
+        hours.textContent = spot.hours;
+        const times = document.createElement("div");
+        times.className = "times";
+        spot.slots.forEach((slot) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "slot" + (slot === spot.best ? " is-best" : "");
+          button.dataset.time = slot;
+          const label = document.createElement("span");
+          label.textContent = slot;
+          button.append(label);
+          if (slot === spot.best) {
+            const tag = document.createElement("i");
+            tag.textContent = "best time ✨";
+            button.append(tag);
+          }
+          button.addEventListener("click", () => pickTime(spot, slot));
+          times.append(button);
+        });
+        const backBtn = document.createElement("button");
+        backBtn.type = "button";
+        backBtn.className = "texty";
+        backBtn.textContent = "← other spots";
+        backBtn.addEventListener("click", () => setFlipped(article, false));
+        backFill.append(kicker, title, hours, times, backBtn);
+        back.append(backFill);
+
+        inner.append(front, back);
+        flip.append(inner);
+        article.append(flip);
+        front.addEventListener("click", () => setFlipped(article, true));
+        list.append(article);
+      });
+    }
+
+    function setFlipped(card, open) {
+      document.querySelectorAll(".spot.is-flipped").forEach((other) => {
+        if (other !== card) other.classList.remove("is-flipped");
+      });
+      card.classList.toggle("is-flipped", open);
+      if (open) card.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+
+    function pickTime(spot, time) {
+      chosen = { spot: spot, time: time };
+      const slug = spot.id + "-" + time.toLowerCase().replace(/[:\s]/g, "");
+      location.hash = slug;
+      console.log("saturday plans", { place: spot.name, time: time });
+      document.getElementById("pickline").textContent = spot.name + " · " + time;
+      taunt.textContent = "";
+      nopes = 0;
+      yesBtn.style.width = "";
+      yesBtn.style.fontSize = "";
+      yesBtn.style.minHeight = "";
+      yesBtn.disabled = false;
+      if (noBtn.classList.contains("is-loose")) {
+        noBtn.classList.remove("is-loose");
+        noBtn.style.left = "";
+        noBtn.style.top = "";
+        document.querySelector("#screen-yesno .choice-row").append(noBtn);
+      }
+      noBtn.hidden = false;
+      showScreen("screen-yesno");
+    }
+
+    function flee(event) {
+      if (event.cancelable) event.preventDefault();
+      event.stopPropagation();
+      const now = performance.now();
+      if (now - lastFlee < 90) return;
+      lastFlee = now;
+
+      const stageRect = stage.getBoundingClientRect();
+      const rect = noBtn.getBoundingClientRect();
+      const curL = rect.left - stageRect.left;
+      const curT = rect.top - stageRect.top;
+      noBtn.classList.add("is-loose");
+      stage.appendChild(noBtn);
+      noBtn.style.left = curL + "px";
+      noBtn.style.top = curT + "px";
+
+      const w = noBtn.offsetWidth;
+      const h = noBtn.offsetHeight;
+      const pad = 12;
+      const maxX = Math.max(pad, stage.clientWidth - w - pad);
+      const maxY = Math.max(pad, stage.clientHeight - h - pad);
+      const card = document.getElementById("yesno-card").getBoundingClientRect();
+      const left = card.left - stageRect.left - 6;
+      const top = card.top - stageRect.top - 6;
+      const right = card.right - stageRect.left + 6;
+      const bottom = card.bottom - stageRect.top + 6;
+      const hitsCard = (x, y) => x < right && x + w > left && y < bottom && y + h > top;
+      let x = pad;
+      let y = pad;
+      for (let i = 0; i < 14; i += 1) {
+        x = pad + Math.random() * Math.max(0, maxX - pad);
+        y = pad + Math.random() * Math.max(0, maxY - pad);
+        const onMute = x > stage.clientWidth - 90 && y > stage.clientHeight - 90;
+        const farEnough = Math.hypot(x - curL, y - curT) > 70;
+        if (!onMute && farEnough && !hitsCard(x, y)) break;
+      }
+      if (hitsCard(x, y)) {
+        x = pad;
+        y = pad;
+      }
+      void noBtn.offsetWidth;
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      nopes += 1;
+      taunt.textContent = TAUNTS[(nopes - 1) % TAUNTS.length];
+      const grow = Math.min(nopes, 7);
+      yesBtn.style.width = Math.min(58 + grow * 8, 100) + "%";
+      yesBtn.style.fontSize = (1.15 + grow * 0.24) + "rem";
+      yesBtn.style.minHeight = (56 + grow * 18) + "px";
+    }
+
+    noBtn.addEventListener("pointerdown", flee);
+    noBtn.addEventListener("touchstart", flee, { passive: false });
+    noBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+    });
+
+    yesBtn.addEventListener("click", () => {
+      if (!chosen) return;
+      yesBtn.disabled = true;
+      noBtn.hidden = true;
+      burst();
+      console.log("she said yes", { place: chosen.spot.name, time: chosen.time });
+      document.getElementById("final-line").textContent =
+        "yay!! " + chosen.spot.name + " at " + chosen.time + " on Saturday 💖 Kofi's agents will be in touch soon";
+      window.setTimeout(() => showScreen("screen-final"), 700);
+    });
+
+    function burst() {
+      const layer = document.getElementById("confetti");
+      layer.replaceChildren();
+      const colors = ["#e74672", "#ff8fab", "#ffd0dc", "#ffb703", "#fff6ea", "#c73e54"];
+      for (let i = 0; i < 56; i += 1) {
+        const bit = document.createElement("span");
+        const heart = i % 3 === 0;
+        bit.className = heart ? "bit heart" : "bit petal";
+        if (heart) bit.textContent = "♥";
+        bit.style.left = (28 + Math.random() * 44) + "%";
+        bit.style.top = "46%";
+        bit.style.setProperty("--dx", (Math.random() * 340 - 170) + "px");
+        bit.style.setProperty("--dy", (-40 - Math.random() * 320) + "px");
+        bit.style.setProperty("--rot", (Math.random() * 520 - 260) + "deg");
+        bit.style.background = heart ? "transparent" : colors[i % colors.length];
+        bit.style.color = colors[i % colors.length];
+        bit.style.animationDelay = (Math.random() * 0.15) + "s";
+        layer.append(bit);
+      }
+    }
+
+    function sprinkle() {
+      const layer = document.getElementById("atmosphere");
+      for (let i = 0; i < 16; i += 1) {
+        const el = document.createElement("i");
+        const heart = i % 4 === 0;
+        el.className = heart ? "floater heart" : "floater petal";
+        if (heart) el.textContent = "♥";
+        el.style.left = Math.random() * 100 + "%";
+        el.style.animationDuration = (9 + Math.random() * 10) + "s";
+        el.style.animationDelay = (-Math.random() * 14) + "s";
+        el.style.setProperty("--drift", (Math.random() * 80 - 40) + "px");
+        el.style.setProperty("--spin", (Math.random() * 80 - 40) + "deg");
+        el.style.fontSize = (12 + Math.random() * 14) + "px";
+        el.style.opacity = String(0.35 + Math.random() * 0.4);
+        layer.append(el);
+      }
+    }
+
+    sprinkle();
+    renderSpots();
+    preloadPlayer();
+    document.body.dataset.music = "idle";
+  </script>
+</body>
+</html>
