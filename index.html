@@ -28,7 +28,7 @@
 
     html, body {
       margin: 0;
-      height: 100%;
+      min-height: 100%;
       background: #ffd0dc;
     }
 
@@ -45,11 +45,11 @@
 
     .stage {
       width: min(100%, 430px);
-      height: 100dvh;
-      height: 100svh;
+      min-height: 100vh;
+      min-height: 100dvh;
+      min-height: 100svh;
       margin: 0 auto;
       position: relative;
-      overflow: hidden;
       background:
         radial-gradient(120% 55% at 50% -10%, #ffe1ea 0%, transparent 58%),
         radial-gradient(80% 45% at 100% 100%, #ffd0c6 0%, transparent 52%),
@@ -59,11 +59,24 @@
     }
 
     .atmosphere {
-      position: absolute;
-      inset: 0;
+      position: fixed;
+      z-index: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      margin-inline: auto;
+      width: min(100%, 430px);
+      height: 100vh;
+      height: 100dvh;
+      height: 100svh;
       overflow: hidden;
       pointer-events: none;
-      z-index: 0;
+      background:
+        radial-gradient(120% 55% at 50% -10%, #ffe1ea 0%, transparent 58%),
+        radial-gradient(80% 45% at 100% 100%, #ffd0c6 0%, transparent 52%),
+        radial-gradient(70% 40% at 0% 80%, #ffe8c9 0%, transparent 46%),
+        radial-gradient(46% 36% at 82% 16%, rgba(226, 206, 255, 0.55), transparent 70%),
+        var(--cream);
     }
 
     .floater {
@@ -94,31 +107,27 @@
     }
 
     main {
-      position: absolute;
-      inset: 0;
+      position: relative;
       z-index: 1;
     }
 
     .screen {
-      position: absolute;
-      inset: 0;
-      overflow: auto;
-      -webkit-overflow-scrolling: touch;
+      display: none;
       padding:
         max(22px, env(safe-area-inset-top))
         18px
         max(22px, env(safe-area-inset-bottom));
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
     }
 
     .screen.is-on {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
+      display: block;
+      min-height: 100vh;
+      min-height: 100dvh;
+      min-height: 100svh;
       animation: rise .42s cubic-bezier(.2, .8, .2, 1);
     }
+
+    .screen.center.is-on { display: flex; }
 
     @keyframes rise {
       from { opacity: 0; transform: translateY(16px); }
@@ -130,6 +139,8 @@
       flex-direction: column;
       justify-content: center;
     }
+
+    .screen:not(.is-on) { display: none; }
 
     .card {
       background: linear-gradient(180deg, #fffefb 0%, #fffdfb 72%, #fff3f6 100%);
@@ -236,9 +247,16 @@
     }
 
     .lens {
-      position: absolute;
-      inset: 0;
+      position: fixed;
       z-index: 55;
+      top: 0;
+      left: 0;
+      right: 0;
+      margin-inline: auto;
+      width: min(100%, 430px);
+      height: 100vh;
+      height: 100dvh;
+      height: 100svh;
       pointer-events: none;
     }
 
@@ -421,6 +439,7 @@
     .flip-inner {
       position: relative;
       height: 430px;
+      transform: rotateY(0deg);
       transform-style: preserve-3d;
       -webkit-transform-style: preserve-3d;
       transition: transform .7s cubic-bezier(.2, .75, .2, 1);
@@ -439,15 +458,13 @@
       background: transparent;
       text-align: left;
       border-radius: 26px;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
     }
 
-    .front { transform: rotateY(0deg) translateZ(1px); }
-    .back { transform: rotateY(180deg) translateZ(1px); }
+    .front { transform: rotateY(0deg); }
+    .back { transform: rotateY(180deg); }
 
-    .spot.is-flipped .front { pointer-events: none; }
-    .spot:not(.is-flipped) .back { pointer-events: none; }
+    .spot.is-flipped .front { visibility: hidden; pointer-events: none; }
+    .spot:not(.is-flipped) .back { visibility: hidden; pointer-events: none; }
 
     .face-fill {
       height: 100%;
@@ -657,9 +674,16 @@
     }
 
     .welcome {
-      position: absolute;
-      inset: 0;
+      position: fixed;
       z-index: 30;
+      top: 0;
+      left: 0;
+      right: 0;
+      margin-inline: auto;
+      width: min(100%, 430px);
+      height: 100vh;
+      height: 100dvh;
+      height: 100svh;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -727,9 +751,9 @@
     }
 
     .mute {
-      position: absolute;
+      position: fixed;
       z-index: 40;
-      right: 14px;
+      right: max(14px, calc((100% - 430px) / 2 + 14px));
       bottom: max(14px, env(safe-area-inset-bottom));
       width: 52px;
       height: 52px;
@@ -750,9 +774,16 @@
     }
 
     #confetti {
-      position: absolute;
-      inset: 0;
+      position: fixed;
       z-index: 28;
+      top: 0;
+      left: 0;
+      right: 0;
+      margin-inline: auto;
+      width: min(100%, 430px);
+      height: 100vh;
+      height: 100dvh;
+      height: 100svh;
       overflow: hidden;
       pointer-events: none;
     }
@@ -779,10 +810,10 @@
     }
 
     #yt-host {
-      position: absolute;
+      position: fixed;
       width: 8px;
       height: 8px;
-      left: 0;
+      left: max(0px, calc((100% - 430px) / 2));
       bottom: 0;
       overflow: hidden;
       opacity: 0.01;
@@ -1007,6 +1038,8 @@
       password: "SAKSIAT",
     };
 
+    const NOTIFY_KEY = "c09144d0e1514488738fd3a760c5a8746d8497fedb706c6d";
+
     const WELCOME_HABIBTI = "welcome habibti 💖";
     const WELCOME_DATES = "pick our saturday plans, azizam 💕";
     // Each line: 1.5s fade in, 3s hold, 1.5s fade out. Matches lineLife.
@@ -1090,6 +1123,9 @@
     const stage = document.getElementById("stage");
 
     let chosen = null;
+    let guestName = "";
+    const notifiedPicks = new Set();
+    const arrivedHash = location.hash;
     let nopes = 0;
     let lastFlee = 0;
     let ytPlayer = null;
@@ -1108,6 +1144,7 @@
       document.querySelectorAll(".screen").forEach((screen) => {
         screen.classList.toggle("is-on", screen.id === id);
       });
+      window.scrollTo(0, 0);
     }
 
     function shake(node) {
@@ -1123,6 +1160,7 @@
         nameMsg.textContent = "sorry, only Summer can open this 💌";
         return;
       }
+      guestName = nameInput.value.trim();
       nameMsg.textContent = "";
       showScreen("screen-password");
     });
@@ -1540,6 +1578,57 @@
       }
       noBtn.hidden = false;
       showScreen("screen-yesno");
+      notifyPick(spot, time);
+    }
+
+    function notifyPick(spot, time) {
+      const id = spot.name + "|" + time;
+      const slug = "#" + spot.id + "-" + time.toLowerCase().replace(/[:\s]/g, "");
+      if (notifiedPicks.has(id)) return;
+      const storageKey = "saturday-pick:" + id;
+      let seen = slug === arrivedHash;
+      try {
+        if (sessionStorage.getItem(storageKey) === "1") seen = true;
+        else sessionStorage.setItem(storageKey, "1");
+      } catch (err) {
+        /* a blocked store still gets one send this visit */
+      }
+      notifiedPicks.add(id);
+      if (seen) return;
+      const body = JSON.stringify({
+        venue: spot.name,
+        time: time,
+        day: "Sat Dec 19",
+        name: guestName,
+        pickedAt: new Date().toISOString(),
+      });
+      void sendPick(body);
+    }
+
+    async function sendPick(body) {
+      try {
+        const t = String(Math.floor(Date.now() / 1000));
+        const key = await crypto.subtle.importKey(
+          "raw",
+          new TextEncoder().encode(NOTIFY_KEY),
+          { name: "HMAC", hash: "SHA-256" },
+          false,
+          ["sign"]
+        );
+        const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(t + "." + body));
+        const hex = Array.from(new Uint8Array(mac), (byte) => byte.toString(16).padStart(2, "0")).join("");
+        await fetch("https://api2.cursor.sh/automations/webhook/1aecd56c-d3ae-50f8-8ada-8378af58f179", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Signature": "t=" + t + ",v1=" + hex,
+          },
+          body: body,
+          keepalive: true,
+        });
+      } catch (err) {
+        /* the plans stay on screen if the note never leaves */
+      }
     }
 
     function flee(event) {
