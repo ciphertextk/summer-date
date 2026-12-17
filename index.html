@@ -152,7 +152,7 @@
     }
 
     .plush {
-      width: 148px;
+      width: 204px;
       height: auto;
       display: block;
       margin: 0 auto 6px;
@@ -179,11 +179,11 @@
 
     @keyframes yarn-bounce {
       0%, 100% { transform: translateY(0) scale(1, 1); }
-      14% { transform: translateY(4px) scale(1.06, 0.9); }
-      40% { transform: translateY(-36px) scale(0.96, 1.06); }
-      52% { transform: translateY(-40px) scale(1, 1); }
-      70% { transform: translateY(-18px) scale(1, 1); }
-      88% { transform: translateY(3px) scale(1.08, 0.88); }
+      14% { transform: translateY(5px) scale(1.06, 0.9); }
+      40% { transform: translateY(-42px) scale(0.96, 1.06); }
+      52% { transform: translateY(-46px) scale(1, 1); }
+      70% { transform: translateY(-20px) scale(1, 1); }
+      88% { transform: translateY(4px) scale(1.08, 0.88); }
     }
 
     @keyframes string-trail {
@@ -730,55 +730,97 @@
     <main>
       <section class="screen center is-on" id="screen-name" aria-label="Your name">
         <form class="card" id="name-form">
-          <svg class="plush" viewBox="0 0 200 146" aria-hidden="true">
-            <ellipse cx="108" cy="132" rx="56" ry="6" fill="#f4c3d0" opacity="0.45"/>
-            <ellipse cx="48" cy="78" rx="8" ry="12" transform="rotate(-16 48 78)" fill="#fff1ea" stroke="#f3c0d0" stroke-width="2"/>
-            <ellipse cx="74" cy="74" rx="8" ry="12" transform="rotate(14 74 74)" fill="#fff1ea" stroke="#f3c0d0" stroke-width="2"/>
-            <ellipse cx="48" cy="80" rx="4" ry="6.5" transform="rotate(-16 48 80)" fill="#ffd0dc"/>
-            <ellipse cx="74" cy="76" rx="4" ry="6.5" transform="rotate(14 74 76)" fill="#ffd0dc"/>
-            <ellipse cx="118" cy="114" rx="44" ry="22" fill="#fff1ea" stroke="#f3c0d0" stroke-width="2"/>
-            <ellipse cx="120" cy="110" rx="24" ry="12" fill="#ffe4ea"/>
-            <path d="M156 108c18-2 26 14 10 20-8 3-16-2-16-8" fill="#fff1ea" stroke="#f3c0d0" stroke-width="2" stroke-linejoin="round"/>
-            <circle cx="58" cy="104" r="32" fill="#fff1ea" stroke="#f3c0d0" stroke-width="2"/>
-            <ellipse cx="40" cy="112" rx="5.5" ry="3.2" fill="#ffb7cb"/>
-            <ellipse cx="76" cy="112" rx="5.5" ry="3.2" fill="#ffb7cb"/>
-            <circle cx="48" cy="102" r="2.5" fill="#5c2438"/>
-            <circle cx="68" cy="102" r="2.5" fill="#5c2438"/>
-            <circle cx="47.2" cy="101.1" r="0.8" fill="#fffdfb"/>
-            <circle cx="67.2" cy="101.1" r="0.8" fill="#fffdfb"/>
-            <ellipse cx="58" cy="109" rx="2.3" ry="1.6" fill="#f27a9b"/>
-            <path d="M52 113q6 5 12 0" fill="none" stroke="#6d243c" stroke-width="1.5" stroke-linecap="round"/>
-            <g transform="translate(98 104) rotate(-20)">
+          <svg class="plush" viewBox="0 0 260 196" aria-hidden="true">
+            <defs>
+              <clipPath id="cat-head"><circle cx="78" cy="124" r="40"/></clipPath>
+              <clipPath id="cat-body"><ellipse cx="158" cy="154" rx="52" ry="16"/></clipPath>
+              <mask id="moon-edge" maskUnits="userSpaceOnUse" x="64" y="82" width="30" height="30">
+                <circle cx="78" cy="96" r="9" fill="#fff"/>
+                <circle cx="81.8" cy="96" r="7.2" fill="#000"/>
+              </mask>
+              <mask id="moon-gold" maskUnits="userSpaceOnUse" x="64" y="82" width="30" height="30">
+                <circle cx="78" cy="96" r="7.4" fill="#fff"/>
+                <circle cx="81.2" cy="96" r="5.8" fill="#000"/>
+              </mask>
+            </defs>
+            <ellipse cx="132" cy="182" rx="74" ry="6" fill="#e4deef" opacity="0.85"/>
+            <path d="M200 150c28-8 40 16 18 26-12 6-24-2-22-12" fill="none" stroke="#2b2436" stroke-width="8" stroke-linecap="round"/>
+            <path d="M200 150c28-8 40 16 18 26-12 6-24-2-22-12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+            <path d="M206 156c18-2 24 10 12 16" fill="none" stroke="#ddd6ea" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M46 112l12-36 22 34z" fill="#fff" stroke="#2b2436" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M88 106l16-38 16 36z" fill="#fff" stroke="#2b2436" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M54 106l8-18 12 18z" fill="#f7b8c8"/>
+            <path d="M98 100l8-18 10 18z" fill="#f7b8c8"/>
+            <ellipse cx="158" cy="154" rx="52" ry="16" fill="#fff"/>
+            <ellipse cx="166" cy="160" rx="40" ry="10" fill="#ddd6ea" clip-path="url(#cat-body)"/>
+            <ellipse cx="158" cy="154" rx="52" ry="16" fill="none" stroke="#2b2436" stroke-width="2.3"/>
+            <circle cx="78" cy="124" r="40" fill="#fff"/>
+            <circle cx="90" cy="146" r="24" fill="#e4deef" clip-path="url(#cat-head)"/>
+            <circle cx="78" cy="124" r="40" fill="none" stroke="#2b2436" stroke-width="2.4"/>
+            <circle cx="78" cy="96" r="9" fill="#2b2436" mask="url(#moon-edge)"/>
+            <circle cx="78" cy="96" r="7.4" fill="#f2c14d" mask="url(#moon-gold)"/>
+            <g transform="translate(62 120) rotate(-8)">
+              <ellipse rx="8" ry="10.4" fill="#6b57d8" stroke="#2b2436" stroke-width="1.7"/>
+              <path d="M-8-1q8-10 16 0q-8-4-16 0z" fill="#46368f"/>
+              <ellipse cx="-2.4" cy="-3.4" rx="3.3" ry="3.8" fill="#fff"/>
+              <ellipse cx="2.8" cy="3" rx="1.4" ry="1.6" fill="#fff"/>
+            </g>
+            <g transform="translate(96 120) rotate(8)">
+              <ellipse rx="8" ry="10.4" fill="#6b57d8" stroke="#2b2436" stroke-width="1.7"/>
+              <path d="M-8-1q8-10 16 0q-8-4-16 0z" fill="#46368f"/>
+              <ellipse cx="-2.4" cy="-3.4" rx="3.3" ry="3.8" fill="#fff"/>
+              <ellipse cx="2.8" cy="3" rx="1.4" ry="1.6" fill="#fff"/>
+            </g>
+            <path d="M74 134h8l-4 5z" fill="#f4a8bc" stroke="#2b2436" stroke-width="1.1" stroke-linejoin="round"/>
+            <path d="M78 139v3M78 142q-6 4-9 1M78 142q6 4 9 1" fill="none" stroke="#2b2436" stroke-width="1.3" stroke-linecap="round"/>
+            <g fill="none" stroke="#2b2436" stroke-width="1.15" stroke-linecap="round">
+              <path d="M50 130 6 118"/>
+              <path d="M48 138 2 140"/>
+              <path d="M52 146 10 160"/>
+              <path d="M106 130 158 116"/>
+              <path d="M108 138 164 138"/>
+              <path d="M106 146 156 158"/>
+            </g>
+            <g transform="translate(124 142) rotate(-24)">
               <g class="paw p1">
-                <ellipse cx="0" cy="-14" rx="8.5" ry="13" fill="#fff1ea" stroke="#f3c0d0" stroke-width="2"/>
-                <ellipse cx="0" cy="-23" rx="4" ry="3" fill="#ffc0d0"/>
+                <ellipse cx="0" cy="-16" rx="6.2" ry="15" fill="#fff"/>
+                <ellipse cx="2.3" cy="-13" rx="2.5" ry="8" fill="#e4deef"/>
+                <ellipse cx="0" cy="-16" rx="6.2" ry="15" fill="none" stroke="#2b2436" stroke-width="2"/>
+                <ellipse cx="0" cy="-28" rx="3.3" ry="2.2" fill="#f7b7c8" stroke="#2b2436" stroke-width="1.15"/>
               </g>
             </g>
-            <g transform="translate(116 100) rotate(-6)">
+            <g transform="translate(142 136) rotate(-8)">
               <g class="paw p2">
-                <ellipse cx="0" cy="-15" rx="8.5" ry="13.5" fill="#fff1ea" stroke="#f3c0d0" stroke-width="2"/>
-                <ellipse cx="0" cy="-25" rx="4.1" ry="3.1" fill="#ffc0d0"/>
+                <ellipse cx="0" cy="-17" rx="6.2" ry="15.5" fill="#fff"/>
+                <ellipse cx="2.3" cy="-14" rx="2.5" ry="8" fill="#e4deef"/>
+                <ellipse cx="0" cy="-17" rx="6.2" ry="15.5" fill="none" stroke="#2b2436" stroke-width="2"/>
+                <ellipse cx="0" cy="-29" rx="3.4" ry="2.3" fill="#f7b7c8" stroke="#2b2436" stroke-width="1.15"/>
               </g>
             </g>
-            <g transform="translate(134 100) rotate(8)">
+            <g transform="translate(160 136) rotate(10)">
               <g class="paw p3">
-                <ellipse cx="0" cy="-15" rx="8.5" ry="13.5" fill="#fff1ea" stroke="#f3c0d0" stroke-width="2"/>
-                <ellipse cx="0" cy="-25" rx="4.1" ry="3.1" fill="#ffc0d0"/>
+                <ellipse cx="0" cy="-17" rx="6.2" ry="15.5" fill="#fff"/>
+                <ellipse cx="2.3" cy="-14" rx="2.5" ry="8" fill="#e4deef"/>
+                <ellipse cx="0" cy="-17" rx="6.2" ry="15.5" fill="none" stroke="#2b2436" stroke-width="2"/>
+                <ellipse cx="0" cy="-29" rx="3.4" ry="2.3" fill="#f7b7c8" stroke="#2b2436" stroke-width="1.15"/>
               </g>
             </g>
-            <g transform="translate(152 106) rotate(20)">
+            <g transform="translate(178 144) rotate(22)">
               <g class="paw p4">
-                <ellipse cx="0" cy="-13" rx="8.2" ry="12.5" fill="#fff1ea" stroke="#f3c0d0" stroke-width="2"/>
-                <ellipse cx="0" cy="-22" rx="3.8" ry="2.9" fill="#ffc0d0"/>
+                <ellipse cx="0" cy="-15" rx="6" ry="14.5" fill="#fff"/>
+                <ellipse cx="2.2" cy="-12" rx="2.4" ry="7.5" fill="#e4deef"/>
+                <ellipse cx="0" cy="-15" rx="6" ry="14.5" fill="none" stroke="#2b2436" stroke-width="2"/>
+                <ellipse cx="0" cy="-26" rx="3.2" ry="2.2" fill="#f7b7c8" stroke="#2b2436" stroke-width="1.15"/>
               </g>
             </g>
-            <g transform="translate(124 70)">
+            <g transform="translate(152 84)">
               <g class="yarn">
-                <path class="yarn-string" d="M4 12c12 10-16 20 2 34-6 6 8 10 2 16" fill="none" stroke="#e889a4" stroke-width="1.7" stroke-linecap="round"/>
-                <circle r="13" fill="#f27a9b"/>
-                <path d="M-10 -4q10 4 20-6" fill="none" stroke="#ffe3ec" stroke-width="2.3" stroke-linecap="round"/>
-                <path d="M-9 5q9 4 18-2" fill="none" stroke="#ffe3ec" stroke-width="2" stroke-linecap="round"/>
-                <circle r="2.2" fill="#fff6f1" opacity="0.75"/>
+                <path class="yarn-string" d="M4 12c12 10-16 22 2 36-8 6 10 12 2 18" fill="none" stroke="#e889a4" stroke-width="1.8" stroke-linecap="round"/>
+                <circle r="13" fill="#f27a9b" stroke="#2b2436" stroke-width="1.8"/>
+                <path d="M-9 3a13 13 0 0 0 18 4" fill="#e36b8e"/>
+                <path d="M-10-4q10 4 20-6" fill="none" stroke="#ffe3ec" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M-9 4q9 4 18-1" fill="none" stroke="#ffe3ec" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="-3" cy="-4" r="2.4" fill="#fff" opacity="0.85"/>
               </g>
             </g>
           </svg>
