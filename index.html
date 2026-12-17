@@ -151,6 +151,56 @@
       50% { transform: rotate(5deg); }
     }
 
+    .plush {
+      width: 148px;
+      height: auto;
+      display: block;
+      margin: 0 auto 6px;
+      overflow: visible;
+    }
+
+    .plush .yarn,
+    .plush .paw,
+    .plush .yarn-string {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+    }
+
+    .plush .paw { transform-origin: 50% 100%; }
+
+    .plush .yarn-string { transform-origin: 50% 0%; }
+
+    .plush .yarn { animation: yarn-bounce 2.8s cubic-bezier(.33, .72, .4, 1) infinite; }
+    .plush .yarn-string { animation: string-trail 2.8s ease-in-out infinite; }
+    .plush .paw { animation: paw-bat 2.8s ease-in-out infinite; }
+    .plush .paw.p2 { animation-delay: -0.06s; }
+    .plush .paw.p3 { animation-delay: -0.12s; }
+    .plush .paw.p4 { animation-delay: -0.04s; }
+
+    @keyframes yarn-bounce {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      14% { transform: translateY(4px) scale(1.06, 0.9); }
+      40% { transform: translateY(-36px) scale(0.96, 1.06); }
+      52% { transform: translateY(-40px) scale(1, 1); }
+      70% { transform: translateY(-18px) scale(1, 1); }
+      88% { transform: translateY(3px) scale(1.08, 0.88); }
+    }
+
+    @keyframes string-trail {
+      0%, 100% { transform: rotate(8deg); }
+      32% { transform: rotate(-20deg); }
+      55% { transform: rotate(-6deg); }
+      76% { transform: rotate(18deg); }
+    }
+
+    @keyframes paw-bat {
+      0%, 46%, 100% { transform: rotate(0deg); }
+      12% { transform: rotate(-24deg); }
+      24% { transform: rotate(16deg); }
+      80% { transform: rotate(-18deg); }
+      92% { transform: rotate(12deg); }
+    }
+
     .kicker {
       margin: 0;
       text-align: center;
@@ -668,7 +718,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .floater, .bloom, .welcome-bits span { animation: none; }
+      .floater, .bloom, .welcome-bits span,
+      .plush .yarn, .plush .paw, .plush .yarn-string { animation: none; }
     }
   </style>
 </head>
@@ -679,18 +730,57 @@
     <main>
       <section class="screen center is-on" id="screen-name" aria-label="Your name">
         <form class="card" id="name-form">
-          <svg class="bloom" viewBox="0 0 80 80" aria-hidden="true">
-            <g fill="#f27a9b">
-              <ellipse cx="40" cy="18" rx="10" ry="16"/>
-              <ellipse cx="40" cy="62" rx="10" ry="16"/>
-              <ellipse cx="18" cy="40" rx="16" ry="10"/>
-              <ellipse cx="62" cy="40" rx="16" ry="10"/>
-              <ellipse cx="22" cy="22" rx="11" ry="14" transform="rotate(-40 22 22)"/>
-              <ellipse cx="58" cy="22" rx="11" ry="14" transform="rotate(40 58 22)"/>
-              <ellipse cx="22" cy="58" rx="11" ry="14" transform="rotate(40 22 58)"/>
-              <ellipse cx="58" cy="58" rx="11" ry="14" transform="rotate(-40 58 58)"/>
+          <svg class="plush" viewBox="0 0 200 146" aria-hidden="true">
+            <ellipse cx="108" cy="132" rx="56" ry="6" fill="#f4c3d0" opacity="0.45"/>
+            <ellipse cx="48" cy="78" rx="8" ry="12" transform="rotate(-16 48 78)" fill="#fff1ea" stroke="#f3c0d0" stroke-width="2"/>
+            <ellipse cx="74" cy="74" rx="8" ry="12" transform="rotate(14 74 74)" fill="#fff1ea" stroke="#f3c0d0" stroke-width="2"/>
+            <ellipse cx="48" cy="80" rx="4" ry="6.5" transform="rotate(-16 48 80)" fill="#ffd0dc"/>
+            <ellipse cx="74" cy="76" rx="4" ry="6.5" transform="rotate(14 74 76)" fill="#ffd0dc"/>
+            <ellipse cx="118" cy="114" rx="44" ry="22" fill="#fff1ea" stroke="#f3c0d0" stroke-width="2"/>
+            <ellipse cx="120" cy="110" rx="24" ry="12" fill="#ffe4ea"/>
+            <path d="M156 108c18-2 26 14 10 20-8 3-16-2-16-8" fill="#fff1ea" stroke="#f3c0d0" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="58" cy="104" r="32" fill="#fff1ea" stroke="#f3c0d0" stroke-width="2"/>
+            <ellipse cx="40" cy="112" rx="5.5" ry="3.2" fill="#ffb7cb"/>
+            <ellipse cx="76" cy="112" rx="5.5" ry="3.2" fill="#ffb7cb"/>
+            <circle cx="48" cy="102" r="2.5" fill="#5c2438"/>
+            <circle cx="68" cy="102" r="2.5" fill="#5c2438"/>
+            <circle cx="47.2" cy="101.1" r="0.8" fill="#fffdfb"/>
+            <circle cx="67.2" cy="101.1" r="0.8" fill="#fffdfb"/>
+            <ellipse cx="58" cy="109" rx="2.3" ry="1.6" fill="#f27a9b"/>
+            <path d="M52 113q6 5 12 0" fill="none" stroke="#6d243c" stroke-width="1.5" stroke-linecap="round"/>
+            <g transform="translate(98 104) rotate(-20)">
+              <g class="paw p1">
+                <ellipse cx="0" cy="-14" rx="8.5" ry="13" fill="#fff1ea" stroke="#f3c0d0" stroke-width="2"/>
+                <ellipse cx="0" cy="-23" rx="4" ry="3" fill="#ffc0d0"/>
+              </g>
             </g>
-            <circle cx="40" cy="40" r="8" fill="#ffd36b"/>
+            <g transform="translate(116 100) rotate(-6)">
+              <g class="paw p2">
+                <ellipse cx="0" cy="-15" rx="8.5" ry="13.5" fill="#fff1ea" stroke="#f3c0d0" stroke-width="2"/>
+                <ellipse cx="0" cy="-25" rx="4.1" ry="3.1" fill="#ffc0d0"/>
+              </g>
+            </g>
+            <g transform="translate(134 100) rotate(8)">
+              <g class="paw p3">
+                <ellipse cx="0" cy="-15" rx="8.5" ry="13.5" fill="#fff1ea" stroke="#f3c0d0" stroke-width="2"/>
+                <ellipse cx="0" cy="-25" rx="4.1" ry="3.1" fill="#ffc0d0"/>
+              </g>
+            </g>
+            <g transform="translate(152 106) rotate(20)">
+              <g class="paw p4">
+                <ellipse cx="0" cy="-13" rx="8.2" ry="12.5" fill="#fff1ea" stroke="#f3c0d0" stroke-width="2"/>
+                <ellipse cx="0" cy="-22" rx="3.8" ry="2.9" fill="#ffc0d0"/>
+              </g>
+            </g>
+            <g transform="translate(124 70)">
+              <g class="yarn">
+                <path class="yarn-string" d="M4 12c12 10-16 20 2 34-6 6 8 10 2 16" fill="none" stroke="#e889a4" stroke-width="1.7" stroke-linecap="round"/>
+                <circle r="13" fill="#f27a9b"/>
+                <path d="M-10 -4q10 4 20-6" fill="none" stroke="#ffe3ec" stroke-width="2.3" stroke-linecap="round"/>
+                <path d="M-9 5q9 4 18-2" fill="none" stroke="#ffe3ec" stroke-width="2" stroke-linecap="round"/>
+                <circle r="2.2" fill="#fff6f1" opacity="0.75"/>
+              </g>
+            </g>
           </svg>
           <p class="kicker">a little note</p>
           <label class="h1" for="name"><h1>what's your name?</h1></label>
