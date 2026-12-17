@@ -877,7 +877,12 @@
     let muted = false;
     let opened = false;
     let playerState = -1;
-    let resumeGesture = null;
+    let shouldResume = false;
+    let stateFresh = true;
+    let playTriedAt = 0;
+    let resumeListening = false;
+    let resumeTap = false;
+    let resumeTapTimer = 0;
 
     function showScreen(id) {
       document.querySelectorAll(".screen").forEach((screen) => {
@@ -1017,11 +1022,18 @@
             },
             onStateChange: (event) => {
               playerState = event.data;
+              if (document.visibilityState === "hidden") return;
+              stateFresh = true;
               const playing = event.data === 1;
               const ended = event.data === 0;
               if (playing) {
                 document.body.dataset.music = "playing";
-                if (muted) ytPlayer.mute();
+                if (shouldResume) {
+                  if (muted) ytPlayer.mute();
+                  finishResume();
+                } else if (muted) {
+                  ytPlayer.mute();
+                }
               }
               if (ended) {
                 ytPlayer.seekTo(0, true);
@@ -1055,7 +1067,13 @@
       sendPlayerCommand("playVideo");
     }
 
-    function playerIsPlaying() {
+    // Touch and keys only. A finger-scroll still ends in touchend, which iOS
+    // counts as a user gesture. Scroll and wheel do not resume.
+    const RESUME_EVENTS = ["touchstart", "touchend", "pointerdown", "click", "keydown"];
+
+    function observedPlaying() {
+      // Ignore the state from before the page was hidden until YouTube reports again.
+      if (!stateFresh) return false;
       try {
         if (ytPlayer && typeof ytPlayer.getPlayerState === "function") {
           const live = ytPlayer.getPlayerState();
@@ -1067,51 +1085,86 @@
       return playerState === 1;
     }
 
-    function resumeMusic() {
+    function finishResume() {
+      shouldResume = false;
+      playTriedAt = 0;
+      disarmResumeListeners();
+    }
+
+    function callPlay(withUnmute) {
       if (!wantsMusic) return;
-      // playVideo keeps the current time. The embed loop stays on.
+      if (!playTriedAt) playTriedAt = performance.now();
+      if (withUnmute) {
+        muted = false;
+        paintMute();
+      }
       try {
         if (ytPlayer && typeof ytPlayer.playVideo === "function") {
+          if (withUnmute && typeof ytPlayer.unMute === "function") ytPlayer.unMute();
           ytPlayer.playVideo();
+          if (observedPlaying()) finishResume();
           return;
         }
       } catch (err) {
         /* fall through to the iframe command */
       }
+      if (withUnmute) sendPlayerCommand("unMute");
       sendPlayerCommand("playVideo");
+      if (observedPlaying()) finishResume();
     }
 
-    function disarmResumeGesture() {
-      const fn = resumeGesture;
-      if (!fn) return;
-      resumeGesture = null;
-      document.removeEventListener("touchstart", fn, true);
-      document.removeEventListener("pointerdown", fn, true);
-      document.removeEventListener("click", fn, true);
+    function holdMuteToggle() {
+      resumeTap = true;
+      window.clearTimeout(resumeTapTimer);
+      resumeTapTimer = window.setTimeout(() => {
+        resumeTap = false;
+      }, 450);
     }
 
-    function armResumeGesture() {
-      if (resumeGesture) return;
-      resumeGesture = function resumeOnGesture() {
-        disarmResumeGesture();
-        if (!wantsMusic || playerIsPlaying()) return;
-        resumeMusic();
-      };
-      document.addEventListener("touchstart", resumeGesture, true);
-      document.addEventListener("pointerdown", resumeGesture, true);
-      document.addEventListener("click", resumeGesture, true);
+    function onResumeGesture() {
+      if (!wantsMusic || !shouldResume) return;
+      holdMuteToggle();
+      if (observedPlaying()) {
+        finishResume();
+        return;
+      }
+      const retry = playTriedAt !== 0 && performance.now() - playTriedAt >= 500;
+      callPlay(retry);
     }
 
-    // iPhone pauses the embed when she leaves. Ask it to continue, and if it
-    // ignores that, the next tap is a real gesture and may start it.
-    function onComeBack() {
+    function armResumeListeners() {
+      if (resumeListening) return;
+      resumeListening = true;
+      RESUME_EVENTS.forEach((type) => {
+        window.addEventListener(type, onResumeGesture, { capture: true, passive: true });
+      });
+    }
+
+    function disarmResumeListeners() {
+      if (!resumeListening) return;
+      resumeListening = false;
+      RESUME_EVENTS.forEach((type) => {
+        window.removeEventListener(type, onResumeGesture, true);
+      });
+    }
+
+    function onPageHidden() {
       if (!wantsMusic) return;
-      resumeMusic();
-      armResumeGesture();
+      shouldResume = true;
+      stateFresh = false;
+    }
+
+    function onComeBack() {
+      if (!wantsMusic || !shouldResume) return;
+      armResumeListeners();
+      // Auto-return may be blocked. playVideo only; a later tap can unMute.
+      callPlay(false);
     }
 
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible") onComeBack();
+      if (!wantsMusic) return;
+      if (document.visibilityState === "hidden") onPageHidden();
+      else if (document.visibilityState === "visible") onComeBack();
     });
     window.addEventListener("pageshow", onComeBack);
     window.addEventListener("focus", onComeBack);
@@ -1123,6 +1176,8 @@
     }
 
     muteBtn.addEventListener("click", () => {
+      // The same tap already asked the song to continue. Don't flip mute.
+      if (shouldResume || resumeTap) return;
       muted = !muted;
       paintMute();
       if (muted) {
