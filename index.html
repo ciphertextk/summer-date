@@ -1045,10 +1045,11 @@
     // Each line: 1.5s fade in, 3s hold, 1.5s fade out. Matches lineLife.
     const WELCOME_MS = 6000;
 
-    // Official video: "Burning Bridges" · Drake
-    // Channel: DrakeVEVO
-    // https://www.youtube.com/watch?v=bpD-JVy2zV4
-    const YOUTUBE_VIDEO_ID = "bpD-JVy2zV4";
+    // Official audio: "Solar Eclipse" · Drake · Don Toliver
+    // Channel: Drake - Topic, provided to YouTube by Universal Music Group
+    // Album: HABIBTI (FOMO)
+    // https://www.youtube.com/watch?v=eJFi2TK5174
+    const YOUTUBE_VIDEO_ID = "eJFi2TK5174";
 
     // Saturday slots start at 7:00 PM (when Kofi is free) and stop at 11:00 PM,
     // a last arrival that still leaves a real evening before a 2:00 AM close.
@@ -1187,7 +1188,7 @@
       passwordMsg.textContent = "";
       // This submit is the user gesture. playVideo runs in this turn,
       // before any timer, as welcome habibti appears.
-      playBurningBridges();
+      playSolarEclipse();
       runWelcome();
     });
 
@@ -1250,7 +1251,7 @@
     function preloadPlayer() {
       const iframe = document.createElement("iframe");
       iframe.id = "yt-iframe";
-      iframe.title = "Burning Bridges by Drake";
+      iframe.title = "Solar Eclipse by Drake";
       iframe.allow = "autoplay; encrypted-media; picture-in-picture";
       iframe.setAttribute("playsinline", "");
       iframe.referrerPolicy = "strict-origin-when-cross-origin";
@@ -1273,7 +1274,7 @@
           events: {
             onReady: () => {
               const frame = document.getElementById("yt-iframe");
-              if (frame) frame.title = "Burning Bridges by Drake";
+              if (frame) frame.title = "Solar Eclipse by Drake";
               document.body.dataset.ytReady = "1";
               if (!wantsMusic) return;
               ytPlayer.unMute();
@@ -1311,7 +1312,7 @@
       document.head.appendChild(api);
     }
 
-    function playBurningBridges() {
+    function playSolarEclipse() {
       wantsMusic = true;
       muted = false;
       paintMute();
