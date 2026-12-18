@@ -594,15 +594,44 @@
       line-height: 1.15;
     }
 
+    .back-foot {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .maps {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      font-size: .84rem;
+      font-weight: 800;
+    }
+
+    .maps a {
+      color: var(--hot);
+      text-decoration: none;
+      border-bottom: 1.5px solid rgba(231, 70, 114, 0.45);
+      line-height: 1;
+      padding: 8px 2px 4px;
+    }
+
+    .maps a:active { opacity: 0.65; }
+
+    .maps-dot { color: var(--soft); }
+
     .texty {
       appearance: none;
-      margin-top: auto;
+      margin-top: 0;
       border: 0;
       background: transparent;
       color: var(--soft);
       font-weight: 800;
-      min-height: 44px;
-      padding: 8px;
+      min-height: 36px;
+      padding: 4px 8px 2px;
     }
 
     .pickline {
@@ -1064,6 +1093,8 @@
         hours: "Saturday 4pm–2am",
         best: "8:00 PM",
         slots: ["7:00 PM", "7:30 PM", "8:00 PM", "8:30 PM", "9:00 PM", "9:30 PM", "10:00 PM", "10:30 PM", "11:00 PM"],
+        google: "https://www.google.com/maps/search/?api=1&query=1111%2C%201111%20Westheimer%20Rd%2C%20Houston%2C%20TX%2077006",
+        apple: "https://maps.apple.com/?q=1111&address=1111%20Westheimer%20Rd%2C%20Houston%2C%20TX%2077006",
       },
       {
         id: "melrose",
@@ -1075,6 +1106,8 @@
         hours: "Saturday 4pm–2am",
         best: "8:00 PM",
         slots: ["7:00 PM", "7:30 PM", "8:00 PM", "8:30 PM", "9:00 PM", "9:30 PM", "10:00 PM", "10:30 PM", "11:00 PM"],
+        google: "https://www.google.com/maps/search/?api=1&query=Melrose%2C%202517%20Ralph%20St%2C%20Houston%2C%20TX%2077006",
+        apple: "https://maps.apple.com/?q=Melrose&address=2517%20Ralph%20St%2C%20Houston%2C%20TX%2077006",
       },
       {
         id: "atlas",
@@ -1086,6 +1119,8 @@
         hours: "Saturday 4pm–2am · kitchen until 1am",
         best: "8:00 PM",
         slots: ["7:00 PM", "7:30 PM", "8:00 PM", "8:30 PM", "9:00 PM", "9:30 PM", "10:00 PM", "10:30 PM", "11:00 PM"],
+        google: "https://www.google.com/maps/search/?api=1&query=Atlas%20Heights%2C%20729%20W%2019th%20St%2C%20Houston%2C%20TX%2077008",
+        apple: "https://maps.apple.com/?q=Atlas%20Heights&address=729%20W%2019th%20St%2C%20Houston%2C%20TX%2077008",
       },
       {
         id: "daphne",
@@ -1097,6 +1132,8 @@
         hours: "Saturday 5pm–2am",
         best: "7:30 PM",
         slots: ["7:00 PM", "7:30 PM", "8:00 PM", "8:30 PM", "9:00 PM", "9:30 PM", "10:00 PM", "10:30 PM", "11:00 PM"],
+        google: "https://www.google.com/maps/search/?api=1&query=Bar%20Daphne%2C%20347%20W%2020th%20St%2C%20Houston%2C%20TX%2077008",
+        apple: "https://maps.apple.com/?q=Bar%20Daphne&address=347%20W%2020th%20St%2C%20Houston%2C%20TX%2077008",
       },
     ];
 
@@ -1466,6 +1503,19 @@
       return wrap;
     }
 
+    function mapLink(href, label) {
+      const link = document.createElement("a");
+      link.href = href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = label;
+      const keep = (event) => event.stopPropagation();
+      link.addEventListener("click", keep);
+      link.addEventListener("pointerdown", keep);
+      link.addEventListener("pointerup", keep);
+      return link;
+    }
+
     function renderSpots() {
       const list = document.getElementById("spot-list");
       DATE_SPOTS.forEach((spot) => {
@@ -1536,12 +1586,24 @@
           button.addEventListener("click", () => pickTime(spot, slot));
           times.append(button);
         });
+        const foot = document.createElement("div");
+        foot.className = "back-foot";
+        const maps = document.createElement("div");
+        maps.className = "maps";
+        const google = mapLink(spot.google, "Google Maps");
+        const dot = document.createElement("span");
+        dot.className = "maps-dot";
+        dot.setAttribute("aria-hidden", "true");
+        dot.textContent = "·";
+        const apple = mapLink(spot.apple, "Apple Maps");
+        maps.append(google, dot, apple);
         const backBtn = document.createElement("button");
         backBtn.type = "button";
         backBtn.className = "texty";
         backBtn.textContent = "← other spots";
         backBtn.addEventListener("click", () => setFlipped(article, false));
-        backFill.append(kicker, title, hours, times, backBtn);
+        foot.append(maps, backBtn);
+        backFill.append(kicker, title, hours, times, foot);
         back.append(backFill);
 
         inner.append(front, back);
